@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🗺️ 中国诗词地图 · 秦汉至清</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#2f2a24;
+font-family:"Songti SC","STSong","SimSun",serif;
+background:radial-gradient(1000px 600px at 20% -10%,#f7ecd2 0%,#f1e5cb 45%,#e7d8b8 100%)}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 34px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(32px,5vw,50px);letter-spacing:6px;font-weight:900}
+h1 .seal{display:inline-grid;place-items:center;width:44px;height:44px;margin-left:10px;vertical-align:middle;
+background:#b03a2e;color:#fff;font-size:15px;letter-spacing:2px;border-radius:6px;transform:rotate(-4deg)}
+.sub{color:#7a6a52;margin:8px 0 0;font-size:16px;letter-spacing:2px}
+.count{color:#7a6a52;font-size:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px;align-items:center}
+.chip{border:1px solid #c9b48a;background:rgba(255,252,244,.75);color:#4a3f30;border-radius:999px;
+padding:8px 16px;cursor:pointer;font-family:inherit;font-size:15px;transition:.2s}
+.chip:hover{transform:translateY(-1px)}
+.chip.active{background:#2f2a24;color:#f7ecd2;border-color:#2f2a24}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.search{margin-left:auto;padding:9px 16px;border:1px solid #c9b48a;border-radius:999px;
+background:rgba(255,252,244,.85);font-family:inherit;font-size:15px;min-width:210px;color:#2f2a24}
+.layout{display:grid;grid-template-columns:minmax(320px,1.55fr) minmax(280px,.9fr);gap:18px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.search{margin-left:0;width:100%}}
+.mapbox{position:relative;background:linear-gradient(160deg,#dfe9e2,#cfded6);border:1px solid #c9b48a;
+border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(90,70,40,.18)}
+svg{width:100%;height:auto;display:block;cursor:grab}
+svg:active{cursor:grabbing}
+.zoom{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.zoom button{width:36px;height:36px;border-radius:50%;border:1px solid #c9b48a;background:rgba(255,252,244,.92);
+font-size:18px;cursor:pointer;color:#4a3f30}
+.maphint{position:absolute;left:14px;bottom:10px;color:#6d7d74;font-size:13px;letter-spacing:1px}
+.pin{cursor:pointer}
+.pin circle.core{stroke:#fffaf0;stroke-width:1.6}
+.pin circle.halo{fill:none;stroke-width:1.4;opacity:.55}
+.pin text{font-size:12px;fill:#3c3428;font-weight:700;paint-order:stroke;stroke:rgba(247,236,210,.9);stroke-width:3px}
+.pin.dim{opacity:.12;pointer-events:none}
+.pin.selected circle.core{stroke:#2f2a24;stroke-width:2.4}
+.panel{background:rgba(255,252,244,.82);border:1px solid #c9b48a;border-radius:22px;padding:18px;
+box-shadow:0 22px 50px rgba(90,70,40,.14)}
+.detail .meta{color:#8a7554;font-size:14px;letter-spacing:1px}
+.detail h2{margin:6px 0 2px;font-size:27px;letter-spacing:2px}
+.detail .place{color:#b03a2e;font-weight:700;margin:4px 0 12px}
+.detail .line{font-size:clamp(20px,2.6vw,26px);line-height:1.75;font-weight:900;letter-spacing:2px;
+border-left:4px solid #b03a2e;padding-left:14px;margin:12px 0}
+.detail .note{color:#6d5f4a;line-height:1.8;font-size:15px}
+.list{margin-top:16px;max-height:430px;overflow:auto;padding-right:4px}
+.item{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px dashed #d8c49c;
+padding:10px 6px;cursor:pointer;font-family:inherit;color:#2f2a24}
+.item:hover{background:rgba(176,58,46,.06)}
+.item.active{background:rgba(176,58,46,.1)}
+.item b{font-size:16px}
+.item span{color:#8a7554;font-size:13px;margin-left:8px}
+.item small{display:block;color:#6d5f4a;margin-top:3px;font-size:14px;letter-spacing:1px}
+.empty{color:#8a7554;padding:18px 6px;line-height:1.8}
+footer{color:#8a7554;font-size:13px;line-height:1.8;margin-top:18px;text-align:center;letter-spacing:1px}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>中国诗词地图<span class="seal">诗词</span></h1>
+    <p class="sub">秦汉至清 · 名句在哪里写下</p>
+  </div>
+  <div class="count" id="count"></div>
+</header>
+
+<div class="filters" id="filters"></div>
+
+<div class="layout">
+  <div class="mapbox">
+    <svg id="map" viewBox="0 0 820 660" role="img" aria-label="中国诗词地图"></svg>
+    <div class="zoom">
+      <button id="zin" title="放大">+</button>
+      <button id="zout" title="缩小">−</button>
+      <button id="zreset" title="复位">⌂</button>
+    </div>
+    <div class="maphint">拖动平移 · 滚轮缩放 · 点圆点看诗</div>
+  </div>
+  <aside class="panel">
+    <div class="detail" id="detail"></div>
+    <div class="list" id="list"></div>
+  </aside>
+</div>
+
+<footer>
+地点为写作地或传统关联地，个别作品的作者与地点有不同说法，页面已在注里标明。<br>
+底图为东亚陆地轮廓（Natural Earth，公共领域），不绘国界；长江、黄河为示意走向。
+</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+const DYNASTIES=[
+ {key:'全部',color:'#2f2a24'},
+ {key:'秦汉',color:'#8c4a2f'},
+ {key:'魏晋南北朝',color:'#5b7a5e'},
+ {key:'唐',color:'#b03a2e'},
+ {key:'宋',color:'#2e6f8e'},
+ {key:'元',color:'#7a5aa0'},
+ {key:'明',color:'#a8740a'},
+ {key:'清',color:'#44546a'},
+];
+const COLOR=Object.fromEntries(DYNASTIES.map(d=>[d.key,d.color]));
+
+// lat/lon 为写作地或传统关联地的今地坐标；note 标明不确定之处。
+const POEMS=[
+ {d:'秦汉',title:'垓下歌',author:'项羽',year:'公元前202年',place:'垓下（今安徽固镇一带）',lat:33.32,lon:117.32,
+  line:'力拔山兮气盖世，时不利兮骓不逝。',note:'垓下之围中，项羽夜闻四面楚歌，饮酒悲歌。'},
+ {d:'秦汉',title:'大风歌',author:'刘邦',year:'公元前195年',place:'沛县（今江苏沛县）',lat:34.72,lon:116.94,
+  line:'大风起兮云飞扬，威加海内兮归故乡。',note:'刘邦平定英布后回乡，在沛宫置酒高会，击筑而歌。'},
+ {d:'秦汉',title:'白头吟',author:'卓文君（传）',year:'西汉',place:'成都（今四川成都）',lat:30.67,lon:104.06,
+  line:'愿得一心人，白头不相离。',note:'传为卓文君因司马相如欲纳妾而作，作者归属有争议，此处从传统说法。'},
+ {d:'秦汉',title:'观沧海',author:'曹操',year:'207年',place:'碣石（今河北昌黎一带）',lat:39.70,lon:119.20,
+  line:'东临碣石，以观沧海。',note:'曹操北征乌桓得胜回师，途经碣石山时作。碣石确切位置有不同说法。'},
+ {d:'秦汉',title:'七步诗',author:'曹植',year:'三国魏',place:'邺城（今河北临漳）',lat:36.85,lon:114.61,
+  line:'本是同根生，相煎何太急。',note:'曹丕命曹植七步成诗的故事见于《世说新语》，诗与事或为后人附会。'},
+
+ {d:'魏晋南北朝',title:'饮酒·其五',author:'陶渊明',year:'东晋',place:'浔阳柴桑（今江西九江一带）',lat:29.70,lon:115.99,
+  line:'采菊东篱下，悠然见南山。',note:'陶渊明归隐田园后作，南山即庐山。'},
+ {d:'魏晋南北朝',title:'敕勒歌',author:'北朝民歌',year:'北齐',place:'敕勒川（今内蒙古呼和浩特一带）',lat:40.80,lon:111.70,
+  line:'天苍苍，野茫茫，风吹草低见牛羊。',note:'鲜卑语民歌译成汉语，写阴山脚下草原的辽阔。'},
+ {d:'魏晋南北朝',title:'咏史·其二',author:'左思',year:'西晋',place:'洛阳（今河南洛阳）',lat:34.62,lon:112.45,
+  line:'郁郁涧底松，离离山上苗。',note:'左思出身寒微，以松苗喻门阀世族对人才的压制。'},
+
+ {d:'唐',title:'登幽州台歌',author:'陈子昂',year:'696年',place:'幽州台（今北京）',lat:39.90,lon:116.40,
+  line:'前不见古人，后不见来者。',note:'陈子昂随军北征受挫，登幽州台慷慨悲歌。'},
+ {d:'唐',title:'登鹳雀楼',author:'王之涣',year:'盛唐',place:'鹳雀楼（今山西永济）',lat:34.87,lon:110.45,
+  line:'欲穷千里目，更上一层楼。',note:'鹳雀楼临黄河而建，王之涣登楼望远而作。'},
+ {d:'唐',title:'山居秋暝',author:'王维',year:'盛唐',place:'辋川（今陕西蓝田）',lat:34.02,lon:109.17,
+  line:'明月松间照，清泉石上流。',note:'王维晚年隐居终南山下辋川别业，写秋日山居之静。'},
+ {d:'唐',title:'望庐山瀑布',author:'李白',year:'725年左右',place:'庐山（今江西九江）',lat:29.55,lon:115.98,
+  line:'飞流直下三千尺，疑是银河落九天。',note:'青年李白游庐山，望香炉峰瀑布而作。'},
+ {d:'唐',title:'早发白帝城',author:'李白',year:'759年',place:'白帝城（今重庆奉节）',lat:31.05,lon:109.57,
+  line:'朝辞白帝彩云间，千里江陵一日还。',note:'李白流放夜郎途中遇赦，乘舟东下，轻快之极。'},
+ {d:'唐',title:'望岳',author:'杜甫',year:'736年左右',place:'泰山（今山东泰安）',lat:36.25,lon:117.10,
+  line:'会当凌绝顶，一览众山小。',note:'青年杜甫漫游齐赵，望泰山而抒凌云之志。'},
+ {d:'唐',title:'春望',author:'杜甫',year:'757年',place:'长安（今陕西西安）',lat:34.27,lon:108.94,
+  line:'国破山河在，城春草木深。',note:'安史之乱中长安陷落，杜甫困居城中，感时伤怀。'},
+ {d:'唐',title:'枫桥夜泊',author:'张继',year:'中唐',place:'枫桥（今江苏苏州）',lat:31.31,lon:120.57,
+  line:'月落乌啼霜满天，江枫渔火对愁眠。',note:'张继夜泊苏州城外枫桥，听寒山寺钟声而作。'},
+ {d:'唐',title:'江雪',author:'柳宗元',year:'中唐',place:'永州（今湖南永州）',lat:26.42,lon:111.61,
+  line:'千山鸟飞绝，万径人踪灭。',note:'柳宗元被贬永州，借独钓寒江的渔翁写自己的孤寂。'},
+ {d:'唐',title:'忆江南',author:'白居易',year:'845年',place:'洛阳作，忆苏杭（今河南洛阳）',lat:34.62,lon:112.45,
+  line:'日出江花红胜火，春来江水绿如蓝。',note:'白居易晚年在洛阳追忆江南，此诗写于洛阳、所忆在苏杭。'},
+
+ {d:'宋',title:'泊船瓜洲',author:'王安石',year:'1075年',place:'瓜洲（今江苏扬州一带）',lat:32.25,lon:119.42,
+  line:'春风又绿江南岸，明月何时照我还。',note:'王安石第二次拜相赴京，泊船瓜洲，望江南而生归思。'},
+ {d:'宋',title:'水调歌头',author:'苏轼',year:'1076年',place:'密州（今山东诸城）',lat:35.99,lon:119.40,
+  line:'但愿人长久，千里共婵娟。',note:'苏轼在密州中秋夜饮酒达旦，怀念弟弟苏辙而作。'},
+ {d:'宋',title:'题西林壁',author:'苏轼',year:'1084年',place:'庐山西林寺（今江西九江）',lat:29.57,lon:115.95,
+  line:'不识庐山真面目，只缘身在此山中。',note:'苏轼游庐山后题于西林寺壁，写看山的角度之变。'},
+ {d:'宋',title:'晓出净慈寺送林子方',author:'杨万里',year:'南宋',place:'西湖净慈寺（今浙江杭州）',lat:30.23,lon:120.15,
+  line:'接天莲叶无穷碧，映日荷花别样红。',note:'杨万里清晨送友人出净慈寺，写六月西湖的荷花。'},
+ {d:'宋',title:'青玉案·元夕',author:'辛弃疾',year:'南宋',place:'临安（今浙江杭州）',lat:30.27,lon:120.15,
+  line:'众里寻他千百度，蓦然回首，那人却在，灯火阑珊处。',note:'辛弃疾在临安元宵灯会中，写寻人不得又蓦然相见。'},
+ {d:'宋',title:'示儿',author:'陆游',year:'1210年',place:'山阴（今浙江绍兴）',lat:30.00,lon:120.58,
+  line:'王师北定中原日，家祭无忘告乃翁。',note:'陆游八十五岁临终绝笔，一生念念不忘收复中原。'},
+
+ {d:'元',title:'山坡羊·潼关怀古',author:'张养浩',year:'1329年',place:'潼关（今陕西潼关）',lat:34.55,lon:110.24,
+  line:'兴，百姓苦；亡，百姓苦。',note:'张养浩赴陕西赈灾途经潼关，望古都兴亡而叹百姓之苦。'},
+ {d:'元',title:'墨梅',author:'王冕',year:'元末',place:'诸暨（今浙江诸暨）',lat:29.72,lon:120.23,
+  line:'不要人夸好颜色，只留清气满乾坤。',note:'王冕隐居会稽山中卖画为生，以墨梅自喻清高。'},
+
+ {d:'明',title:'桃花庵歌',author:'唐寅',year:'明中叶',place:'桃花坞（今江苏苏州）',lat:31.32,lon:120.62,
+  line:'桃花坞里桃花庵，桃花庵里桃花仙。',note:'唐寅在苏州桃花坞筑桃花庵，自号桃花庵主。'},
+ {d:'明',title:'望阙台',author:'戚继光',year:'明中叶',place:'蓟州（今天津蓟州）',lat:40.04,lon:117.41,
+  line:'封侯非我意，但愿海波平。',note:'戚继光镇守蓟州防蒙古南下，登台望京而明志。'},
+ {d:'明',title:'别云间',author:'夏完淳',year:'1647年',place:'松江（今上海松江）',lat:31.03,lon:121.23,
+  line:'毅魄归来日，灵旗空际看。',note:'夏完淳抗清被俘，临刑前别故乡松江，年仅十七。'},
+
+ {d:'清',title:'长相思',author:'纳兰性德',year:'1682年',place:'榆关（今河北山海关）',lat:40.00,lon:119.77,
+  line:'山一程，水一程，身向榆关那畔行。',note:'纳兰性德随康熙出关祭祖，行军途中思乡而作。'},
+ {d:'清',title:'苔',author:'袁枚',year:'清中叶',place:'随园（今江苏南京）',lat:32.06,lon:118.79,
+  line:'苔花如米小，也学牡丹开。',note:'袁枚晚年居南京随园，咏不起眼的青苔自有生机。'},
+ {d:'清',title:'己亥杂诗',author:'龚自珍',year:'1839年',place:'京师南归途中（今北京出发）',lat:39.90,lon:116.40,
+  line:'落红不是无情物，化作春泥更护花。',note:'龚自珍辞官南归，一路写下三百余首己亥杂诗，此为其中最著名一首。'},
+ {d:'清',title:'赴戍登程口占示家人',author:'林则徐',year:'1842年',place:'西安（今陕西西安）',lat:34.27,lon:108.94,
+  line:'苟利国家生死以，岂因祸福避趋之。',note:'林则徐被革职发往伊犁，途经西安时写给家人明志。'},
+];
+
+const svg=d3.select('#map'),W=820,H=660;
+const projection=d3.geoConicEqualArea()
+  .parallels([25,47]).rotate([-105,0]).center([0,35.5])
+  .fitExtent([[24,24],[W-24,H-24]],
+    {type:'MultiPoint',coordinates:[[74,19],[134,53]]});
+const path=d3.geoPath(projection);
+const root=svg.append('g');
+
+const RIVERS=[
+ {name:'黄河',pts:[[96,35],[100,36],[103,36.5],[106,38],[109,40.3],[111,41],[110.6,39],[110,35.2],[112,34.9],[114,35],[116,37],[118.8,37.8]]},
+ {name:'长江',pts:[[91,33],[97,32],[102,29],[104,28.8],[106.5,29.5],[108.5,30],[111,30.7],[113,30.5],[115,30.7],[117,30.6],[119,32.2],[121.5,31.2]]},
+];
+
+let activeDynasty='全部',query='',selected=POEMS.find(p=>p.title==='早发白帝城');
+
+function drawBase(land){
+  root.append('rect').attr('x',-400).attr('y',-400).attr('width',W+800).attr('height',H+800)
+    .attr('fill','transparent');
+  root.append('path').datum(d3.geoGraticule10())
+    .attr('d',path).attr('fill','none')
+    .attr('stroke','rgba(90,120,110,.16)').attr('stroke-width',.7);
+  root.append('path').datum(land)
+    .attr('d',path)
+    .attr('fill','#e9dcbc').attr('stroke','#a68d5f').attr('stroke-width',1.1);
+  for(const river of RIVERS){
+    const line=d3.line().x(d=>projection(d)[0]).y(d=>projection(d)[1])
+      .curve(d3.curveCatmullRom.alpha(.6));
+    root.append('path').attr('d',line(river.pts))
+      .attr('fill','none').attr('stroke','rgba(70,130,170,.55)')
+      .attr('stroke-width',2).attr('stroke-linecap','round');
+    const mid=river.pts[Math.floor(river.pts.length/2)];
+    const [x,y]=projection(mid);
+    root.append('text').attr('x',x+8).attr('y',y-6).text(river.name)
+      .attr('fill','rgba(60,110,150,.8)').attr('font-size',14)
+      .attr('font-weight',700).attr('letter-spacing',3);
+  }
+}
+
+function matches(p){
+  if(activeDynasty!=='全部'&&p.d!==activeDynasty)return false;
+  if(!query)return true;
+  return (p.title+p.author+p.place+p.line+p.d).includes(query);
+}
+
+function drawPins(){
+  root.selectAll('.pin').remove();
+  const pins=root.selectAll('.pin').data(POEMS).join('g')
+    .attr('class',p=>'pin'+(matches(p)?'':' dim')+(p===selected?' selected':''))
+    .attr('transform',p=>{const [x,y]=projection([p.lon,p.lat]);return `translate(${x},${y})`;})
+    .on('click',(event,p)=>{event.stopPropagation();select(p);});
+  pins.append('circle').attr('class','halo').attr('r',11)
+    .attr('stroke',p=>COLOR[p.d]);
+  pins.append('circle').attr('class','core').attr('r',6)
+    .attr('fill',p=>COLOR[p.d]);
+  pins.append('title').text(p=>`${p.author}《${p.title}》· ${p.place}`);
+  pins.filter(p=>p===selected).append('text')
+    .attr('x',14).attr('y',4).text(p=>p.place.split('（')[0]);
+}
+
+function renderDetail(){
+  const p=selected;
+  document.getElementById('detail').innerHTML=`
+    <div class="meta">${p.d} · ${p.year}</div>
+    <h2>《${p.title}》</h2>
+    <div class="place">${p.author} · 写于 ${p.place}</div>
+    <div class="line">${p.line}</div>
+    <div class="note">${p.note}</div>`;
+}
+function renderList(){
+  const list=POEMS.filter(matches);
+  document.getElementById('count').textContent=
+    `共收录 ${POEMS.length} 首 · 当前显示 ${list.length} 首`;
+  const box=document.getElementById('list');
+  if(!list.length){
+    box.innerHTML='<div class="empty">没有找到。换个朝代或关键词试试，比如“李白”“杭州”“明月”。</div>';
+    return;
+  }
+  box.innerHTML=list.map(p=>`
+    <button class="item ${p===selected?'active':''}" data-title="${p.title}">
+      <b style="color:${COLOR[p.d]}">●</b> <b>《${p.title}》</b><span>${p.author} · ${p.d}</span>
+      <small>${p.line}</small>
+    </button>`).join('');
+  box.querySelectorAll('.item').forEach(el=>el.addEventListener('click',()=>{
+    select(POEMS.find(p=>p.title===el.dataset.title));
+  }));
+}
+function renderFilters(){
+  const box=document.getElementById('filters');
+  box.innerHTML=DYNASTIES.map(d=>`
+    <button class="chip ${d.key===activeDynasty?'active':''}" data-d="${d.key}">
+      ${d.key==='全部'?'':`<i style="background:${d.color}"></i>`}${d.key}
+    </button>`).join('')
+    +`<input class="search" id="search" placeholder="搜诗人、诗名、地点、名句…" value="${query}">`;
+  box.querySelectorAll('.chip').forEach(el=>el.addEventListener('click',()=>{
+    activeDynasty=el.dataset.d;renderAll();
+  }));
+  document.getElementById('search').addEventListener('input',e=>{
+    query=e.target.value.trim();drawPins();renderList();
+  });
+}
+function select(p){selected=p;drawPins();renderDetail();renderList();}
+function renderAll(){renderFilters();drawPins();renderDetail();renderList();}
+
+const zoom=d3.zoom().scaleExtent([1,6])
+  .on('zoom',e=>root.attr('transform',e.transform));
+svg.call(zoom);
+document.getElementById('zin').onclick=()=>svg.transition().call(zoom.scaleBy,1.4);
+document.getElementById('zout').onclick=()=>svg.transition().call(zoom.scaleBy,1/1.4);
+document.getElementById('zreset').onclick=()=>svg.transition().call(zoom.transform,d3.zoomIdentity);
+
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(world=>{
+    const land=topojson.feature(world,world.objects.land||world.objects.countries);
+    drawBase(land);renderAll();
+  })
+  .catch(()=>{
+    root.append('text').attr('x',W/2).attr('y',H/2).attr('text-anchor','middle')
+      .attr('fill','#8a4a3a').attr('font-size',18)
+      .text('地图加载失败，请检查网络后刷新。');
+    renderAll();
+  });
+</script></body></html>
