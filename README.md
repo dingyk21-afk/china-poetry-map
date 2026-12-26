@@ -1,19 +1,20 @@
-# 🗺️ 中国诗词地图
+# 🌌 中国诗词地图
 
-秦汉至清，名句在哪里写下 — a single-page map of famous Chinese poems
-and the places where they were written.
+秦汉至清，名句在哪里写下 — a cosmic, rotatable globe centred on
+China, with famous poems pinned to the counties where they were written.
 
-- 📍 over 160 well-known poems from Qin/Han to Qing, pinned where they were
-  written (or traditionally associated)
-- 🎨 Filter by dynasty （秦汉 / 魏晋南北朝 / 唐 / 宋 / 元 / 明 / 清）,
-  or search by poet, title, place, or famous line
-- 🖱️ Drag to pan, scroll to zoom, click a pin or a poem to read it
-- 🏞️ Yangtze and Yellow River sketched in for orientation
+- 🌍 Drag to spin the globe (China stays centre stage), scroll to zoom
+- 📍 Click a glowing county pin and the poem pops up on the globe
+- 🧵 Era timeline along the bottom （秦汉 → 魏晋南北朝 → 唐 → 宋 →
+  辽金 → 元 → 明 → 清）: tap an era, or press play and watch the
+  constellation thread travel through the dynasties
+- 🔎 Search by poet, title, county, or famous line
+- 📜 Over 160 well-known poems and famous pieces, only where records
+  exist — counties without poems are left blank, disputed places noted
 
-Places are writing locations or traditional associations; disputed
-authorship or locations are noted on each card. The base map is the
-East Asia landmass outline (Natural Earth, public domain) with no
-national borders drawn.
+Base map is the landmass outline (Natural Earth, public domain) in one
+neutral colour with no national borders drawn. Yangtze and Yellow River
+are sketched in for orientation.
 
 Open `index.html` in any browser, or use the GitHub Pages link.
 Map data loads from a CDN, so it needs an internet connection.

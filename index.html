@@ -1,82 +1,104 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🗺️ 中国诗词地图 · 秦汉至清</title>
+<title>🌌 中国诗词地图 · 宇宙版</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#2f2a24;
+body{margin:0;min-height:100vh;color:#eaf2ff;overflow-x:hidden;
 font-family:"Songti SC","STSong","SimSun",serif;
-background:radial-gradient(1000px 600px at 20% -10%,#f7ecd2 0%,#f1e5cb 45%,#e7d8b8 100%)}
-.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 34px}
+background:
+ radial-gradient(900px 600px at 15% -10%,rgba(90,60,180,.45),transparent 60%),
+ radial-gradient(1000px 700px at 90% 110%,rgba(0,120,180,.35),transparent 60%),
+ radial-gradient(600px 400px at 70% 10%,rgba(255,90,120,.14),transparent 60%),
+ #040816}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 18px 26px}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(32px,5vw,50px);letter-spacing:6px;font-weight:900}
-h1 .seal{display:inline-grid;place-items:center;width:44px;height:44px;margin-left:10px;vertical-align:middle;
-background:#b03a2e;color:#fff;font-size:15px;letter-spacing:2px;border-radius:6px;transform:rotate(-4deg)}
-.sub{color:#7a6a52;margin:8px 0 0;font-size:16px;letter-spacing:2px}
-.count{color:#7a6a52;font-size:15px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px;align-items:center}
-.chip{border:1px solid #c9b48a;background:rgba(255,252,244,.75);color:#4a3f30;border-radius:999px;
-padding:8px 16px;cursor:pointer;font-family:inherit;font-size:15px;transition:.2s}
-.chip:hover{transform:translateY(-1px)}
-.chip.active{background:#2f2a24;color:#f7ecd2;border-color:#2f2a24}
-.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
-.search{margin-left:auto;padding:9px 16px;border:1px solid #c9b48a;border-radius:999px;
-background:rgba(255,252,244,.85);font-family:inherit;font-size:15px;min-width:210px;color:#2f2a24}
-.layout{display:grid;grid-template-columns:minmax(320px,1.55fr) minmax(280px,.9fr);gap:18px;align-items:start}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.search{margin-left:0;width:100%}}
-.mapbox{position:relative;background:linear-gradient(160deg,#dfe9e2,#cfded6);border:1px solid #c9b48a;
-border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(90,70,40,.18)}
-svg{width:100%;height:auto;display:block;cursor:grab}
-svg:active{cursor:grabbing}
-.zoom{position:absolute;right:12px;top:12px;display:flex;gap:6px}
-.zoom button{width:36px;height:36px;border-radius:50%;border:1px solid #c9b48a;background:rgba(255,252,244,.92);
-font-size:18px;cursor:pointer;color:#4a3f30}
-.maphint{position:absolute;left:14px;bottom:10px;color:#6d7d74;font-size:13px;letter-spacing:1px}
-.pin{cursor:pointer}
-.pin circle.core{stroke:#fffaf0;stroke-width:1.6}
-.pin circle.halo{fill:none;stroke-width:1.4;opacity:.55}
-.pin text{font-size:12px;fill:#3c3428;font-weight:700;paint-order:stroke;stroke:rgba(247,236,210,.9);stroke-width:3px}
-.pin.dim{opacity:.12;pointer-events:none}
-.pin.selected circle.core{stroke:#2f2a24;stroke-width:2.4}
-.panel{background:rgba(255,252,244,.82);border:1px solid #c9b48a;border-radius:22px;padding:18px;
-box-shadow:0 22px 50px rgba(90,70,40,.14)}
-.detail .meta{color:#8a7554;font-size:14px;letter-spacing:1px}
+h1{margin:0;font-size:clamp(30px,4.6vw,48px);letter-spacing:8px;font-weight:900;
+background:linear-gradient(90deg,#9be7ff,#c9a7ff,#ffd9a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#93a9cc;margin:8px 0 0;letter-spacing:3px}
+.search{padding:11px 18px;border-radius:999px;border:1px solid rgba(140,200,255,.35);
+background:rgba(10,22,48,.72);color:#eaf2ff;font-family:inherit;font-size:15px;min-width:240px;outline:none}
+.search:focus{border-color:#7fd4ff;box-shadow:0 0 0 3px rgba(127,212,255,.18)}
+.layout{display:grid;grid-template-columns:minmax(320px,1.5fr) minmax(290px,.85fr);gap:18px;align-items:start;margin-top:14px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.search{width:100%}}
+.stage{position:relative;border:1px solid rgba(140,200,255,.22);border-radius:26px;overflow:hidden;
+background:radial-gradient(700px 520px at 50% 45%,rgba(30,70,140,.35),rgba(4,8,22,.2) 70%);
+box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 80px rgba(80,150,255,.08)}
+canvas{width:100%;height:auto;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.hint{position:absolute;left:16px;bottom:12px;color:#7d94bd;font-size:13px;letter-spacing:2px;pointer-events:none}
+.count{position:absolute;right:16px;top:14px;color:#bcd6ff;font-size:14px;letter-spacing:2px;
+background:rgba(8,18,40,.55);border:1px solid rgba(140,200,255,.25);padding:6px 14px;border-radius:999px}
+.popup{position:absolute;z-index:5;width:min(320px,86%);transform:translate(-50%,calc(-100% - 18px));
+background:rgba(8,18,42,.92);border:1px solid rgba(150,215,255,.55);border-radius:18px;
+padding:16px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 30px rgba(90,180,255,.25);
+backdrop-filter:blur(10px);display:none}
+.popup.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translate(-50%,calc(-100% - 6px)) scale(.96)}
+to{opacity:1;transform:translate(-50%,calc(-100% - 18px)) scale(1)}}
+.popup::after{content:"";position:absolute;left:50%;bottom:-9px;width:16px;height:16px;
+transform:translateX(-50%) rotate(45deg);background:rgba(8,18,42,.92);
+border-right:1px solid rgba(150,215,255,.55);border-bottom:1px solid rgba(150,215,255,.55)}
+.popup .meta{color:#8fd0ff;font-size:13px;letter-spacing:2px}
+.popup h3{margin:5px 0 2px;font-size:22px;letter-spacing:2px}
+.popup .place{color:#ffd9a0;font-size:14px;margin:2px 0 8px}
+.popup .line{font-size:19px;line-height:1.7;font-weight:900;letter-spacing:1px}
+.popup .note{color:#a9bede;font-size:14px;line-height:1.7;margin-top:8px}
+.popup .close{position:absolute;right:10px;top:8px;border:0;background:transparent;color:#93a9cc;
+font-size:18px;cursor:pointer}
+.panel{background:rgba(8,18,42,.66);border:1px solid rgba(140,200,255,.22);border-radius:24px;
+padding:18px;backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.detail .meta{color:#8fd0ff;font-size:14px;letter-spacing:2px}
 .detail h2{margin:6px 0 2px;font-size:27px;letter-spacing:2px}
-.detail .place{color:#b03a2e;font-weight:700;margin:4px 0 12px}
+.detail .place{color:#ffd9a0;font-weight:700;margin:4px 0 12px}
 .detail .line{font-size:clamp(20px,2.6vw,26px);line-height:1.75;font-weight:900;letter-spacing:2px;
-border-left:4px solid #b03a2e;padding-left:14px;margin:12px 0}
-.detail .note{color:#6d5f4a;line-height:1.8;font-size:15px}
-.list{margin-top:16px;max-height:430px;overflow:auto;padding-right:4px}
-.item{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px dashed #d8c49c;
-padding:10px 6px;cursor:pointer;font-family:inherit;color:#2f2a24}
-.item:hover{background:rgba(176,58,46,.06)}
-.item.active{background:rgba(176,58,46,.1)}
-.item b{font-size:16px}
-.item span{color:#8a7554;font-size:13px;margin-left:8px}
-.item small{display:block;color:#6d5f4a;margin-top:3px;font-size:14px;letter-spacing:1px}
-.empty{color:#8a7554;padding:18px 6px;line-height:1.8}
-footer{color:#8a7554;font-size:13px;line-height:1.8;margin-top:18px;text-align:center;letter-spacing:1px}
+border-left:4px solid #ff5a4e;padding-left:14px;margin:12px 0}
+.detail .note{color:#a9bede;line-height:1.8;font-size:15px}
+.list{margin-top:16px;max-height:420px;overflow:auto;padding-right:4px}
+.item{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px dashed rgba(140,200,255,.25);
+padding:10px 6px;cursor:pointer;font-family:inherit;color:#eaf2ff}
+.item:hover{background:rgba(127,212,255,.08)}
+.item.active{background:rgba(255,90,78,.14)}
+.item span{color:#93a9cc;font-size:13px;margin-left:8px}
+.item small{display:block;color:#a9bede;margin-top:3px;font-size:14px;letter-spacing:1px}
+.empty{color:#93a9cc;padding:18px 6px;line-height:1.8}
+.timeline{margin-top:20px;background:rgba(8,18,42,.66);border:1px solid rgba(140,200,255,.22);
+border-radius:24px;padding:18px 22px 14px;backdrop-filter:blur(12px)}
+.timeline .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.timeline h2{margin:0;font-size:17px;letter-spacing:4px;color:#bcd6ff}
+.play{border:1px solid rgba(150,215,255,.5);background:rgba(30,80,150,.45);color:#eaf2ff;
+border-radius:999px;padding:8px 18px;cursor:pointer;font-family:inherit;font-size:15px}
+.play:hover{background:rgba(50,110,190,.55)}
+.track{position:relative;display:flex;justify-content:space-between;margin-top:26px;padding:0 6px}
+.track::before{content:"";position:absolute;left:26px;right:26px;top:9px;height:2px;
+background:linear-gradient(90deg,#ff9e64,#8fd18b,#ff5a4e,#4fc3f7,#cddc39,#ba8cff,#ffc94d,#9fb6d9);
+opacity:.65;box-shadow:0 0 12px rgba(127,212,255,.5)}
+.node{position:relative;z-index:1;background:none;border:0;cursor:pointer;color:#93a9cc;
+font-family:inherit;text-align:center;padding:0 2px;min-width:52px}
+.node i{display:block;width:18px;height:18px;margin:0 auto 8px;border-radius:50%;
+background:#0a1836;border:2px solid var(--c);box-shadow:0 0 12px var(--c);transition:.25s}
+.node b{display:block;font-size:15px;letter-spacing:1px;font-weight:700}
+.node small{font-size:12px;color:#7188ad}
+.node:hover{color:#eaf2ff}
+.node.active{color:#fff}
+.node.active i{background:var(--c);transform:scale(1.35);box-shadow:0 0 22px var(--c)}
+footer{color:#7188ad;font-size:13px;line-height:1.8;margin-top:16px;text-align:center;letter-spacing:1px}
 </style></head><body>
 <div class="wrap">
 <header>
   <div>
-    <h1>中国诗词地图<span class="seal">诗词</span></h1>
-    <p class="sub">秦汉至清 · 名句在哪里写下</p>
+    <h1>中国诗词地图</h1>
+    <p class="sub">秦汉至清 · 转动地球 · 点开县城里的诗</p>
   </div>
-  <div class="count" id="count"></div>
+  <input class="search" id="search" placeholder="搜诗人、诗名、县城、名句…">
 </header>
 
-<div class="filters" id="filters"></div>
-
 <div class="layout">
-  <div class="mapbox">
-    <svg id="map" viewBox="0 0 820 660" role="img" aria-label="中国诗词地图"></svg>
-    <div class="zoom">
-      <button id="zin" title="放大">+</button>
-      <button id="zout" title="缩小">−</button>
-      <button id="zreset" title="复位">⌂</button>
-    </div>
-    <div class="maphint">拖动平移 · 滚轮缩放 · 点圆点看诗</div>
+  <div class="stage" id="stage">
+    <canvas id="globe" width="920" height="780" aria-label="可转动的中国诗词地球"></canvas>
+    <div class="count" id="count"></div>
+    <div class="popup" id="popup"></div>
+    <div class="hint">🖱️ 拖动转动地球 · 滚轮缩放 · 点击发光县城</div>
   </div>
   <aside class="panel">
     <div class="detail" id="detail"></div>
@@ -84,9 +106,17 @@ footer{color:#8a7554;font-size:13px;line-height:1.8;margin-top:18px;text-align:c
   </aside>
 </div>
 
+<div class="timeline">
+  <div class="head">
+    <h2>年代脉络</h2>
+    <button class="play" id="play">▶ 沿着年代播放</button>
+  </div>
+  <div class="track" id="track"></div>
+</div>
+
 <footer>
-地点为写作地或传统关联地，个别作品的作者与地点有不同说法，页面已在注里标明。<br>
-底图为东亚陆地轮廓（Natural Earth，公共领域），不绘国界；长江、黄河为示意走向。
+地点为写作地或传统关联地，个别作品的作者与地点有不同说法，卡片注里已标明；有记载才收，没诗词的县不硬凑。<br>
+底图为陆地轮廓（Natural Earth，公共领域），统一中性色、不绘国界；长江、黄河为示意走向。
 </footer>
 </div>
 
@@ -451,66 +481,146 @@ const POEMS=[
  {d:'清',title:'蝶恋花',author:'王国维',year:'清末',place:'上海（今上海）',lat:31.23,lon:121.47,
   line:'最是人间留不住，朱颜辞镜花辞树。',note:'王国维在上海编《人间词话》前后所作。关联地从通行说法。'},
 ];
+const COLOR2={'秦汉':'#ff9e64','魏晋南北朝':'#8fd18b','唐':'#ff5a4e','宋':'#4fc3f7',
+ '辽金':'#cddc39','元':'#ba8cff','明':'#ffc94d','清':'#9fb6d9'};
+const ORDER=DYNASTIES.slice(1).map(d=>d.key);
 
-const svg=d3.select('#map'),W=820,H=660;
-const projection=d3.geoConicEqualArea()
-  .parallels([25,47]).rotate([-105,0]).center([0,35.5])
-  .fitExtent([[24,24],[W-24,H-24]],
-    {type:'MultiPoint',coordinates:[[74,19],[134,53]]});
-const path=d3.geoPath(projection);
-const root=svg.append('g');
+const canvas=document.getElementById('globe'),ctx=canvas.getContext('2d');
+const stage=document.getElementById('stage'),popup=document.getElementById('popup');
+const W=canvas.width,H=canvas.height,CX=W/2,CY=H/2;
+let R=330,lon0=105,tilt=34,targetLon=null,targetTilt=null;
+let dragging=false,lastX=0,lastY=0,moved=0,hover=null;
+let land=null,activeDynasty='全部',query='';
+let selected=POEMS.find(p=>p.title==='早发白帝城'),popupOpen=true;
+let playing=false,playTimer=null;
 
+const projection=d3.geoOrthographic().translate([CX,CY]).clipAngle(90).precision(.4);
+const path=d3.geoPath(projection,ctx);
+const graticule=d3.geoGraticule10();
+const stars=Array.from({length:260},()=>({x:Math.random()*W,y:Math.random()*H,
+ r:Math.random()*1.5+.3,a:Math.random()*.8+.15,tw:Math.random()*6.28}));
 const RIVERS=[
  {name:'黄河',pts:[[96,35],[100,36],[103,36.5],[106,38],[109,40.3],[111,41],[110.6,39],[110,35.2],[112,34.9],[114,35],[116,37],[118.8,37.8]]},
  {name:'长江',pts:[[91,33],[97,32],[102,29],[104,28.8],[106.5,29.5],[108.5,30],[111,30.7],[113,30.5],[115,30.7],[117,30.6],[119,32.2],[121.5,31.2]]},
 ];
-
-let activeDynasty='全部',query='',selected=POEMS.find(p=>p.title==='早发白帝城');
-
-function drawBase(land){
-  root.append('rect').attr('x',-400).attr('y',-400).attr('width',W+800).attr('height',H+800)
-    .attr('fill','transparent');
-  root.append('path').datum(d3.geoGraticule10())
-    .attr('d',path).attr('fill','none')
-    .attr('stroke','rgba(90,120,110,.16)').attr('stroke-width',.7);
-  root.append('path').datum(land)
-    .attr('d',path)
-    .attr('fill','#e9dcbc').attr('stroke','#a68d5f').attr('stroke-width',1.1);
-  for(const river of RIVERS){
-    const line=d3.line().x(d=>projection(d)[0]).y(d=>projection(d)[1])
-      .curve(d3.curveCatmullRom.alpha(.6));
-    root.append('path').attr('d',line(river.pts))
-      .attr('fill','none').attr('stroke','rgba(70,130,170,.55)')
-      .attr('stroke-width',2).attr('stroke-linecap','round');
-    const mid=river.pts[Math.floor(river.pts.length/2)];
-    const [x,y]=projection(mid);
-    root.append('text').attr('x',x+8).attr('y',y-6).text(river.name)
-      .attr('fill','rgba(60,110,150,.8)').attr('font-size',14)
-      .attr('font-weight',700).attr('letter-spacing',3);
-  }
-}
-
 function matches(p){
   if(activeDynasty!=='全部'&&p.d!==activeDynasty)return false;
   if(!query)return true;
   return (p.title+p.author+p.place+p.line+p.d).includes(query);
 }
-
-function drawPins(){
-  root.selectAll('.pin').remove();
-  const pins=root.selectAll('.pin').data(POEMS).join('g')
-    .attr('class',p=>'pin'+(matches(p)?'':' dim')+(p===selected?' selected':''))
-    .attr('transform',p=>{const [x,y]=projection([p.lon,p.lat]);return `translate(${x},${y})`;})
-    .on('click',(event,p)=>{event.stopPropagation();select(p);});
-  pins.append('circle').attr('class','halo').attr('r',9)
-    .attr('stroke',p=>COLOR[p.d]);
-  pins.append('circle').attr('class','core').attr('r',4.6)
-    .attr('fill',p=>COLOR[p.d]);
-  pins.append('title').text(p=>`${p.author}《${p.title}》· ${p.place}`);
-  pins.filter(p=>p===selected).append('text')
-    .attr('x',14).attr('y',4).text(p=>p.place.split('（')[0]);
+function visible(p){
+  return d3.geoDistance([p.lon,p.lat],[lon0,tilt])<Math.PI/2-.015;
 }
+function pinXY(p){return projection([p.lon,p.lat]);}
 
+function draw(now){
+  projection.scale(R).rotate([-lon0,-tilt]);
+  ctx.clearRect(0,0,W,H);
+  for(const s of stars){
+    ctx.globalAlpha=s.a*(0.65+0.35*Math.sin(now/700+s.tw));
+    ctx.fillStyle='#d6ecff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  const glow=ctx.createRadialGradient(CX,CY,R*.9,CX,CY,R*1.25);
+  glow.addColorStop(0,'rgba(80,170,255,.34)');glow.addColorStop(1,'rgba(80,170,255,0)');
+  ctx.fillStyle=glow;ctx.beginPath();ctx.arc(CX,CY,R*1.25,0,7);ctx.fill();
+  const ocean=ctx.createRadialGradient(CX-R*.45,CY-R*.5,R*.1,CX,CY,R);
+  ocean.addColorStop(0,'#1d4e89');ocean.addColorStop(.55,'#102f5c');ocean.addColorStop(1,'#071733');
+  ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=ocean;ctx.fill();
+  ctx.beginPath();path(graticule);
+  ctx.strokeStyle='rgba(140,205,255,.13)';ctx.lineWidth=1;ctx.stroke();
+  if(land){
+    ctx.beginPath();path(land);
+    ctx.fillStyle='#1d5c46';ctx.fill();
+    ctx.beginPath();path(land);
+    ctx.strokeStyle='rgba(150,240,205,.65)';ctx.lineWidth=1;ctx.stroke();
+  }else{
+    ctx.fillStyle='rgba(234,242,255,.9)';ctx.font='600 17px system-ui';ctx.textAlign='center';
+    ctx.fillText('Loading map… 加载地图中…',CX,CY);ctx.textAlign='left';
+  }
+  // China focus glow (no borders, just light)
+  if(d3.geoDistance([105,35],[lon0,tilt])<Math.PI/2){
+    const [gx,gy]=projection([105,35]);
+    const fg=ctx.createRadialGradient(gx,gy,10,gx,gy,R*.78);
+    fg.addColorStop(0,'rgba(255,205,120,.20)');fg.addColorStop(1,'rgba(255,205,120,0)');
+    ctx.save();ctx.beginPath();path({type:'Sphere'});ctx.clip();
+    ctx.fillStyle=fg;ctx.fillRect(CX-R,CY-R,R*2,R*2);ctx.restore();
+  }
+  for(const river of RIVERS){
+    ctx.beginPath();
+    path({type:'LineString',coordinates:river.pts});
+    ctx.strokeStyle='rgba(110,205,255,.65)';ctx.lineWidth=1.8;
+    ctx.shadowColor='#6ecdf5';ctx.shadowBlur=6;ctx.stroke();ctx.shadowBlur=0;
+  }
+  // chronological constellation thread for the selected era
+  const thread=POEMS.filter(matches);
+  if(activeDynasty!=='全部'&&thread.length>1){
+    ctx.beginPath();
+    path({type:'LineString',coordinates:thread.map(p=>[p.lon,p.lat])});
+    ctx.strokeStyle='rgba(160,225,255,.28)';ctx.lineWidth=1.2;
+    ctx.setLineDash([4,5]);ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.beginPath();path({type:'Sphere'});
+  ctx.strokeStyle='rgba(150,220,255,.85)';ctx.lineWidth=1.6;ctx.stroke();
+  const shade=ctx.createRadialGradient(CX-R*.5,CY-R*.55,R*.2,CX,CY,R*1.05);
+  shade.addColorStop(0,'rgba(255,255,255,.13)');shade.addColorStop(.6,'rgba(255,255,255,0)');
+  shade.addColorStop(1,'rgba(0,0,25,.42)');
+  ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=shade;ctx.fill();
+  // poem pins
+  for(const p of POEMS){
+    if(!matches(p)||!visible(p))continue;
+    const [x,y]=pinXY(p),c=COLOR2[p.d];
+    const isSel=p===selected,isHover=p===hover;
+    const pulse=1+Math.sin(now/480+p.lon*2)*.22;
+    ctx.strokeStyle=c;ctx.globalAlpha=.55;ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.arc(x,y,(isSel?13:9)*pulse,0,7);ctx.stroke();ctx.globalAlpha=1;
+    ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=isSel||isHover?18:10;
+    ctx.beginPath();ctx.arc(x,y,isSel?6.5:(isHover?5.8:4.4),0,7);ctx.fill();ctx.shadowBlur=0;
+    ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1.1;
+    ctx.beginPath();ctx.arc(x,y,isSel?6.5:(isHover?5.8:4.4),0,7);ctx.stroke();
+    if(isSel||isHover){
+      ctx.fillStyle='#fff';ctx.font='700 15px "Songti SC","SimSun",serif';
+      ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=5;
+      ctx.fillText(p.place.split('（')[0],x+14,y+5);ctx.shadowBlur=0;
+    }
+  }
+  positionPopup();
+}
+function frame(now){
+  if(!dragging){
+    if(targetLon!==null){
+      const d=((targetLon-lon0+540)%360)-180;
+      lon0+=d*.065;tilt+=(targetTilt-tilt)*.065;
+      if(Math.abs(d)<.35)targetLon=null;
+    }else if(!popupOpen){
+      lon0+=.028; // gentle idle spin; pauses while a poem card is open
+    }
+  }
+  draw(now);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+function positionPopup(){
+  if(!popupOpen||!selected||!visible(selected)){popup.classList.remove('show');return;}
+  const rect=canvas.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();
+  const [x,y]=pinXY(selected);
+  const px=(rect.left-stageRect.left)+x*(rect.width/W);
+  const py=(rect.top-stageRect.top)+y*(rect.height/H);
+  popup.style.left=Math.max(170,Math.min(stageRect.width-170,px))+'px';
+  popup.style.top=Math.max(190,py)+'px';
+  popup.classList.add('show');
+}
+function renderPopup(){
+  const p=selected;
+  popup.innerHTML=`
+    <button class="close" id="popclose" title="关闭">✕</button>
+    <div class="meta">${p.d} · ${p.year}</div>
+    <h3>《${p.title}》</h3>
+    <div class="place">📍 ${p.author} · ${p.place}</div>
+    <div class="line">${p.line}</div>
+    <div class="note">${p.note}</div>`;
+  document.getElementById('popclose').onclick=()=>{popupOpen=false;popup.classList.remove('show');};
+}
 function renderDetail(){
   const p=selected;
   document.getElementById('detail').innerHTML=`
@@ -522,8 +632,7 @@ function renderDetail(){
 }
 function renderList(){
   const list=POEMS.filter(matches);
-  document.getElementById('count').textContent=
-    `共收录 ${POEMS.length} 首 · 当前显示 ${list.length} 首`;
+  document.getElementById('count').textContent=`共 ${POEMS.length} 首 · 当前 ${list.length} 首`;
   const box=document.getElementById('list');
   if(!list.length){
     box.innerHTML='<div class="empty">没有找到。换个朝代或关键词试试，比如“李白”“杭州”“明月”。</div>';
@@ -531,47 +640,98 @@ function renderList(){
   }
   box.innerHTML=list.map(p=>`
     <button class="item ${p===selected?'active':''}" data-idx="${POEMS.indexOf(p)}">
-      <b style="color:${COLOR[p.d]}">●</b> <b>《${p.title}》</b><span>${p.author} · ${p.d}</span>
+      <b style="color:${COLOR2[p.d]}">●</b> <b>《${p.title}》</b><span>${p.author} · ${p.d}</span>
       <small>${p.line}</small>
     </button>`).join('');
   box.querySelectorAll('.item').forEach(el=>el.addEventListener('click',()=>{
-    select(POEMS[+el.dataset.idx]);
+    select(POEMS[+el.dataset.idx],true);
   }));
 }
-function renderFilters(){
-  const box=document.getElementById('filters');
-  box.innerHTML=DYNASTIES.map(d=>`
-    <button class="chip ${d.key===activeDynasty?'active':''}" data-d="${d.key}">
-      ${d.key==='全部'?'':`<i style="background:${d.color}"></i>`}${d.key}
-    </button>`).join('')
-    +`<input class="search" id="search" placeholder="搜诗人、诗名、地点、名句…" value="${query}">`;
-  box.querySelectorAll('.chip').forEach(el=>el.addEventListener('click',()=>{
-    activeDynasty=el.dataset.d;renderAll();
+function renderTimeline(){
+  const track=document.getElementById('track');
+  const nodes=[{key:'全部',color:'#eaf2ff',label:'全部'}]
+    .concat(ORDER.map(k=>({key:k,color:COLOR2[k],label:k})));
+  track.innerHTML=nodes.map(n=>{
+    const nPoems=n.key==='全部'?POEMS.length:POEMS.filter(p=>p.d===n.key).length;
+    return `<button class="node ${n.key===activeDynasty?'active':''}" data-d="${n.key}" style="--c:${n.color}">
+      <i></i><b>${n.label}</b><small>${nPoems} 首</small></button>`;
+  }).join('');
+  track.querySelectorAll('.node').forEach(el=>el.addEventListener('click',()=>{
+    stopPlay();activeDynasty=el.dataset.d;renderTimeline();renderList();
   }));
-  document.getElementById('search').addEventListener('input',e=>{
-    query=e.target.value.trim();drawPins();renderList();
-  });
 }
-function select(p){selected=p;drawPins();renderDetail();renderList();}
-function renderAll(){renderFilters();drawPins();renderDetail();renderList();}
+function select(p,fly){
+  selected=p;popupOpen=true;
+  if(fly){targetLon=p.lon;targetTilt=Math.max(-45,Math.min(58,p.lat));}
+  renderPopup();renderDetail();renderList();
+}
+function stopPlay(){
+  playing=false;clearInterval(playTimer);
+  document.getElementById('play').textContent='▶ 沿着年代播放';
+}
+document.getElementById('play').addEventListener('click',()=>{
+  if(playing){stopPlay();return;}
+  playing=true;
+  document.getElementById('play').textContent='⏸ 暂停播放';
+  let i=ORDER.indexOf(activeDynasty);
+  const step=()=>{
+    i=(i+1)%ORDER.length;
+    activeDynasty=ORDER[i];
+    const first=POEMS.find(p=>p.d===activeDynasty);
+    if(first)select(first,true);
+    renderTimeline();renderList();
+  };
+  step();playTimer=setInterval(step,2400);
+});
+document.getElementById('search').addEventListener('input',e=>{
+  query=e.target.value.trim();renderList();
+});
 
-const zoom=d3.zoom().scaleExtent([1,6])
-  .on('zoom',e=>root.attr('transform',e.transform));
-svg.call(zoom);
-document.getElementById('zin').onclick=()=>svg.transition().call(zoom.scaleBy,1.4);
-document.getElementById('zout').onclick=()=>svg.transition().call(zoom.scaleBy,1/1.4);
-document.getElementById('zreset').onclick=()=>svg.transition().call(zoom.transform,d3.zoomIdentity);
+function eventXY(e){
+  const rect=canvas.getBoundingClientRect();
+  return [(e.clientX-rect.left)*(W/rect.width),(e.clientY-rect.top)*(H/rect.height)];
+}
+function nearestPin(e){
+  const [mx,my]=eventXY(e);let best=null,bestD=20;
+  for(const p of POEMS){
+    if(!matches(p)||!visible(p))continue;
+    const [x,y]=pinXY(p),d=Math.hypot(x-mx,y-my);
+    if(d<bestD){bestD=d;best=p;}
+  }
+  return best;
+}
+canvas.addEventListener('pointerdown',e=>{
+  dragging=true;moved=0;lastX=e.clientX;lastY=e.clientY;targetLon=null;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove',e=>{
+  if(dragging){
+    const dx=e.clientX-lastX,dy=e.clientY-lastY;
+    moved+=Math.abs(dx)+Math.abs(dy);
+    lon0-=dx*.32;
+    tilt=Math.max(-60,Math.min(65,tilt+dy*.24));
+    lastX=e.clientX;lastY=e.clientY;
+  }else{
+    hover=nearestPin(e);
+    canvas.style.cursor=hover?'pointer':'grab';
+  }
+});
+canvas.addEventListener('pointerup',e=>{
+  dragging=false;
+  if(moved<6){
+    const p=nearestPin(e);
+    if(p)select(p,false);
+  }
+});
+canvas.addEventListener('pointercancel',()=>dragging=false);
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault();
+  R=Math.max(190,Math.min(540,R*(e.deltaY<0?1.09:0.92)));
+},{passive:false});
 
 fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
   .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
-  .then(world=>{
-    const land=topojson.feature(world,world.objects.land||world.objects.countries);
-    drawBase(land);renderAll();
-  })
-  .catch(()=>{
-    root.append('text').attr('x',W/2).attr('y',H/2).attr('text-anchor','middle')
-      .attr('fill','#8a4a3a').attr('font-size',18)
-      .text('地图加载失败，请检查网络后刷新。');
-    renderAll();
-  });
+  .then(world=>{land=topojson.feature(world,world.objects.land||world.objects.countries);})
+  .catch(()=>{});
+renderTimeline();select(selected,false);
 </script></body></html>
