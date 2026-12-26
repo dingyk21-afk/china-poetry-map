@@ -3,7 +3,7 @@
 秦汉至清，名句在哪里写下 — a single-page map of famous Chinese poems
 and the places where they were written.
 
-- 📍 33 well-known poems from Qin/Han to Qing, pinned where they were
+- 📍 over 160 well-known poems from Qin/Han to Qing, pinned where they were
   written (or traditionally associated)
 - 🎨 Filter by dynasty （秦汉 / 魏晋南北朝 / 唐 / 宋 / 元 / 明 / 清）,
   or search by poet, title, place, or famous line
